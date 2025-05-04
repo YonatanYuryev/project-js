@@ -1,0 +1,191 @@
+* {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  box-sizing: border-box;
+}
+
+body {
+  font-size: 16px;
+  font-family: "Oxanium", sans-serif;
+  font-optical-sizing: auto;
+}
+
+.wrapper {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.header {
+  height: 130px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.main {
+  width: 80%;
+  flex: 1;
+  padding: 25px;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.main-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.main-header-left-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.main-contacts-input {
+  width: 200px;
+  height: 35px;
+  border-radius: 5px;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  border: 1px solid rgba(0, 0, 0, 0.4);
+}
+
+.main-contacts-input:focus-within {
+  border: 1px solid #3498db;
+}
+
+.main-contacts-input-field {
+  width: 100%;
+  height: 100%;
+  border: none;
+  outline: none;
+  background-color: inherit;
+}
+
+.main-contacts-controls {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  i {
+    font-size: 20px;
+  }
+}
+
+.contacts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 400px;
+  overflow-y: scroll;
+}
+
+.contacts-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+  padding-bottom: 10px;
+}
+
+.contacts-item-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.contacts-item-avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+}
+
+.contacts-item-name {
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.contacts-item-controls {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-size: 20px;
+}
+
+.modal-bg {
+  /* display: none; */
+  z-index: 1000;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  background-color: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-window {
+  width: 450px;
+  height: 450px;
+  background-color: #fff;
+  border-radius: 20px;
+  padding: 30px;
+}
+
+.modal-content {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: space-between;
+}
+
+.modal-content > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.modal-input {
+  width: 70%;
+  height: 30px;
+  padding-inline: 5px;
+}
+
+.modal-save-button {
+  width: 100%;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color:#3498db;
+  border: none;
+  outline: none;
+  color: #fff;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.footer {
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@200..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/main.css">
+  <title>Phone Book</title>
+</head>
+<body>
+  <div class="wrapper">
+    <header class="header">
+      <h1 class="heading">Phone Book</h1>
+    </header>
+    <main class="main">
+      <div class="main-header">
+        <div class="main-header-left-panel">
+          <span class="main-found-user"></span>
+          <label class="main-contacts-input" for="search-input">
+          <input class="main-contacts-input-field" type="text" id="search-input">
+          <i class="fa-solid fa-magnifying-glass input-search-icon"></i>
+        </label>
+        </div>
+        <div class="main-header-right-panel">
+          <div class="main-contacts-controls">
+            <i class="fa-solid fa-user-plus add-contact-button"></i>
+            <i class="fa-solid fa-trash-can remove-contact-button"></i>
+          </div>
+        </div>
+      </div>
+      <section class="main-contacts-section">
+        <ul class="contacts-list">
+        </ul>
+      </section>
+    </main>
+    <footer class="footer">
+      <span>Created by Yonatan Yyryev and Kirill Pushkin</span>
+    </footer>
+  </div>
+
+  <div class="modal-bg">
+    <div class="modal-window">
+      <div class="modal-content">
+        <div class="name-group">
+          <label for="name">Name: </label>
+          <input type="text" id="name" class="modal-input" placeholder="Enter your name">
+        </div>
+        <div class="phone-group">
+          <label for="phone">Phone: </label>
+          <input type="tel" id="phone" class="modal-input" placeholder="Enter your phone">
+        </div>
+        <div class="address-group">
+          <label for="address">Address: </label>
+          <input type="text" id="address" class="modal-input" placeholder="Enter your address">
+        </div>
+        <div class="age-group">
+          <label for="age">Age: </label>
+          <input type="text" id="age" class="modal-input" placeholder="Enter your age">
+        </div>
+        <div class="imgUrl-group">
+          <label for="imgUrl">ImageUrl: </label>
+          <input type="url" id="imgUrl" class="modal-input" placeholder="Enter your avatar url">
+        </div>
+        <button class="modal-save-button">Save</button>
+      </div>
+    </div>
+  </div>
+  <script src="./js/index.js"></script>
+</body>
+</html>
