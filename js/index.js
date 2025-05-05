@@ -66,6 +66,7 @@
 
   showContacts(contacts, contactsListElement);
   showContactsCount();
+  onAddContact();
 
   function showContacts(contacts, listHtml) {
       contacts.map((contact) => {
@@ -88,10 +89,9 @@
   }
 
   function getContactsCount() {
-    const Contacts = document.body.querySelectorAll('.contacts-item');
-    console.log(Contacts);
+    const contacts = document.body.querySelectorAll('.contacts-item');
     
-    return Contacts.length;
+    return contacts.length;
   }
 
   function showContactsCount() {
@@ -100,9 +100,31 @@
     foundUserCountElement.appendChild(text);
   }
 
+  function showCreateContactModal() {
+    const modalWrapperElement = document.body.querySelector('.modal-bg');
+    const modalFormElement = document.body.querySelector('.modal-form');
+    modalWrapperElement.style.display = 'flex';
+    modalFormElement.style.display = 'flex';
+
+    const modalCloseIcon = document.body.querySelector('.modal-close-icon');
+
+    modalCloseIcon.addEventListener('click', () => {
+      modalWrapperElement.style.display = 'none';
+      modalFormElement.style.display = 'none';
+    });
+    modalWrapperElement.addEventListener('click', (event) => {
+    if (event.target !== modalFormElement) {
+        modalWrapperElement.style.display = 'none';
+        modalFormElement.style.display = 'none';
+      }
+      console.log(event.target);
+    });
+  }
+
   function onAddContact() {
     const addButton = document.body.querySelector('.add-contact-button');
     addButton.addEventListener('click', () => {
+      showCreateContactModal();
       const createdContact =  `
                         <li class="contacts-item">
                   <div class="contacts-item-info">
@@ -119,11 +141,4 @@
       contactsListElement.insertAdjacentHTML('beforeend', createdContact);
     })
   };
-
-  function showCreateContactModal() {
-    const body = document.body.querySelector('body');
-    body.append(`
-      
-      `);
-  }
 })()
