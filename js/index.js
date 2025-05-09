@@ -64,7 +64,7 @@
     ]
   };
   const contactsListElement = document.body.querySelector('.contacts-list');
-  const contactsItemsElement = document.body.querySelectorAll('.contacts-item');
+  // const contactsItemsElement = document.body.querySelectorAll('.contacts-item');
   const foundContactCountElement = document.body.querySelector('.main-found-contact');
   const modalWrapperElement = document.body.querySelector('.modal-bg');
   const modalFormElement = document.body.querySelector('.modal-form');
@@ -72,30 +72,38 @@
   const modalCloseIcon = document.body.querySelector('.modal-close-icon');
   const modalSaveButton = document.body.querySelector('.modal-save-button');
   const addContactButton = document.body.querySelector('.add-contact-button');
+  const removeAllContactsButton = document.body.querySelector('.remove-all-button');
+  const removeContactButton = document.body.querySelectorAll('.remove-contact-icon');
 
   init();
 
   function init() {
     showContacts(model.contacts, contactsListElement);
     showContactsCount();
-    onAddContact();
+    onClickAddContact();
+    onClickRemoveAllContacts();
+    onClickRemoveById();
+  }
+
+  function createContactHTML(contact) {
+    const contactHtml = `
+        <li class="contacts-item" data-id="${contact.id}">
+          <div class="contacts-item-info">
+            <img class="contacts-item-avatar" src="${contact.avatarUrl}" alt="contact-${contact.id}" />
+            <span class="contacts-item-name">${contact.name}</span>
+          </div>
+          <div class="contacts-item-controls">
+            <i class="fa-solid fa-circle-info info-icon"></i>
+            <i class="fa-regular fa-pen-to-square edit-icon"></i>
+            <i class="fa-regular fa-trash-can remove-contact-icon"></i>
+          </div>
+        </li>`;
+        return contactHtml;
   }
 
   function showContacts(contacts, listHtml) {
       contacts.map((contact) => {
-        const contactHtml = `
-                  <li class="contacts-item">
-                  <div class="contacts-item-info">
-                    <img class="contacts-item-avatar" src="${contact.avatarUrl}" alt="contact-${contact.id}" />
-                    <span class="contacts-item-name">${contact.name}</span>
-                  </div>
-                  <div class="contacts-item-controls">
-                    <i class="fa-solid fa-circle-info info-icon"></i>
-                    <i class="fa-regular fa-pen-to-square edit-icon"></i>
-                    <i class="fa-regular fa-trash-can remove-contact-icon"></i>
-                  </div>
-                </li>
-        `;
+        const contactHtml = createContactHTML(contact);
     
         listHtml.insertAdjacentHTML('beforeend', contactHtml);
         });
@@ -103,22 +111,16 @@
 
   function updateContacts(contacts, listHtml) {
     listHtml.replaceChildren();
-    contacts.map((contact) => {
-      const contactHtml = `
-                <li class="contacts-item">
-                <div class="contacts-item-info">
-                  <img class="contacts-item-avatar" src="${contact.avatarUrl}" alt="contact-${contact.id}" />
-                  <span class="contacts-item-name">${contact.name}</span>
-                </div>
-                <div class="contacts-item-controls">
-                  <i class="fa-solid fa-circle-info info-icon"></i>
-                  <i class="fa-regular fa-pen-to-square edit-icon"></i>
-                  <i class="fa-regular fa-trash-can remove-contact-icon"></i>
-                </div>
-              </li>
-      `;
-      listHtml.insertAdjacentHTML('beforeend', contactHtml);
-      });
+    if (contacts.length == 0) {
+      const li = document.createElement('li');
+      li.textContent = 'The list is empty';
+      listHtml.appendChild(li);
+    } else {
+      contacts.map((contact) => {
+        const contactHtml = createContactHTML(contact);
+        listHtml.insertAdjacentHTML('beforeend', contactHtml);
+        });
+    }
       showContactsCount();
   }
 
@@ -140,14 +142,12 @@
     modalFormElement.style.display = 'flex';
   }
 
-  function createContact() {
+  function onClickCreateContact() {
     modalSaveButton.removeEventListener('click', handleCreateContact);
     modalSaveButton.addEventListener('click', handleCreateContact);
   }
 
   function handleCreateContact() {
-    console.log("DB Before",model.contacts);
-    
     const modalInputs = document.body.querySelectorAll('.modal-input');
     const newId = model.contacts.length;
     const inputValues = {};
@@ -164,7 +164,7 @@
       }
       const key = input.getAttribute('data-type');
       inputValues[key] = input.value;
-    })
+    });
 
     const newContact = {
       id: newId+1,
@@ -180,48 +180,74 @@
     }
 
     model.contacts.push(newContact);
-    console.log("DB After",model.contacts);
     
     updateContacts(model.contacts, contactsListElement);
-    clearInputs();
-    closeModalCss();
+    clearInputs(modalInputs);
+    hideModal();
   }
 
-  function onCloseModal() {
+  function onClickCloseModal() {
     function onClickOutsideModal(event) {
       if (!modalWindowElement.contains(event.target)) {
-        closeModalCss();
+        hideModal();
       }
     }
-    function onClickCloseModal() {
+    function onClickCloseButtonModal() {
       modalCloseIcon.addEventListener('click', () => {
-        closeModalCss();
+        hideModal();
       });
     }
 
     modalWrapperElement.addEventListener('click', onClickOutsideModal);
-    onClickCloseModal();
+    onClickCloseButtonModal();
   }
 
-  function closeModalCss() {
+  function hideModal() {
     modalWrapperElement.style.display = 'none';
     modalFormElement.style.display = 'none';
   }
 
-  function clearInputs() {
-    const modalInputs = document.body.querySelectorAll('.modal-input');
-    modalInputs.forEach((input) => {
+  function clearInputs(inputs) {
+    inputs.forEach((input) => {
       input.value = '';
     })
   }
 
-  function onAddContact() {
+  function onClickAddContact() {
     addContactButton.addEventListener('click', () => {
       showCreateContactModal();
-      createContact();
-      onCloseModal();
+      onClickCreateContact();
+      onClickCloseModal();
     })
   };
-  
+
+  function onClickRemoveAllContacts() {
+    removeAllContactsButton.addEventListener('click', () => {
+      model.contacts.length = 0;
+      updateContacts(model.contacts, contactsListElement);
+    })
+  };
+
+  function onClickRemoveById() {
+    contactsListElement.addEventListener('click', (event) => {
+      if (event.target.classList.contains('remove-contact-icon')) {
+        const contact = event.target.closest('li');
+        if(!contact) return;
+        const id = +contact.getAttribute('data-id');
+        
+        model.contacts = model.contacts
+          .filter((item) => item.id !== id)
+          .map((item) => {
+            if (item.id < id) {
+              return item;
+            }
+            return {...item , id: item.id - 1};
+          });
+        
+        updateContacts(model.contacts, contactsListElement);
+      }
+    })
+  };
+
 })()
 
