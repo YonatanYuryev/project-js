@@ -18,7 +18,7 @@
     <main class="main">
       <div class="main-header">
         <div class="main-header-left-panel">
-          <span class="main-found-user"></span>
+          <span class="main-found-contact"></span>
           <label class="main-contacts-input" for="search-input">
           <input class="main-contacts-input-field" type="text" id="search-input">
           <i class="fa-solid fa-magnifying-glass input-search-icon"></i>
@@ -47,23 +47,23 @@
       <div class="modal-form">
         <div class="modal-form-input-group">
           <label for="name">Name: </label>
-          <input type="text" id="name" class="modal-input" placeholder="Enter your name">
+          <input type="text" id="name" class="modal-input" placeholder="Enter your name" data-type="name">
         </div>
         <div class="modal-form-input-group">
           <label for="phone">Phone: </label>
-          <input type="tel" id="phone" class="modal-input" placeholder="Enter your phone">
+          <input type="tel" id="phone" class="modal-input" placeholder="Enter your phone" data-type="phone">
         </div>
         <div class="modal-form-input-group">
           <label for="address">Address: </label>
-          <input type="text" id="address" class="modal-input" placeholder="Enter your address">
+          <input type="text" id="address" class="modal-input" placeholder="Enter your address" data-type="address">
         </div>
         <div class="modal-form-input-group">
           <label for="age">Age: </label>
-          <input type="text" id="age" class="modal-input" placeholder="Enter your age">
+          <input type="text" id="age" class="modal-input" placeholder="Enter your age" data-type="age">
         </div>
         <div class="modal-form-input-group">
           <label for="imgUrl">ImageUrl: </label>
-          <input type="url" id="imgUrl" class="modal-input" placeholder="Enter your avatar url">
+          <input type="url" id="imgUrl" class="modal-input" placeholder="Enter your avatar url" data-type="imageUrl">
         </div>
         <button class="modal-save-button">Save</button>
       </div>

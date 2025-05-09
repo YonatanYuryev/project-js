@@ -9,6 +9,7 @@ body {
   font-size: 16px;
   font-family: "Oxanium", sans-serif;
   font-optical-sizing: auto;
+  color: #705C53;
 }
 
 i {
@@ -22,6 +23,7 @@ i {
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  background-color: #F4F3F3;
 }
 
 .header {
@@ -35,11 +37,12 @@ i {
   width: 80%;
   flex: 1;
   padding: 25px;
-  border: 1px solid rgba(0, 0, 0, 0.2);
   border-radius: 20px;
   display: flex;
   flex-direction: column;
   gap: 30px;
+  background-color: #FCF8F3;
+  box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
 }
 
 .main-header {
@@ -99,8 +102,10 @@ i {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.2);
-  padding-bottom: 10px;
+  /* border-bottom: 1px solid rgba(0, 0, 0, 0.2); */
+  border-radius: 10px;
+  padding: 10px;
+  background-color: #F4F3F3;
 }
 
 .contacts-item-info {
