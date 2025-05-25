@@ -64,16 +64,16 @@
     ]
   };
   const contactsListElement = document.body.querySelector('.contacts-list');
-  // const contactsItemsElement = document.body.querySelectorAll('.contacts-item');
   const foundContactCountElement = document.body.querySelector('.main-found-contact');
   const modalWrapperElement = document.body.querySelector('.modal-bg');
+  const modalInfoElement = document.body.querySelector('.modal-info');
   const modalFormElement = document.body.querySelector('.modal-form');
   const modalWindowElement = document.body.querySelector('.modal-window');
   const modalCloseIcon = document.body.querySelector('.modal-close-icon');
   const modalSaveButton = document.body.querySelector('.modal-save-button');
   const addContactButton = document.body.querySelector('.add-contact-button');
   const removeAllContactsButton = document.body.querySelector('.remove-all-button');
-  const removeContactButton = document.body.querySelectorAll('.remove-contact-icon');
+  const infoButtons = document.body.querySelectorAll('.info-icon');
 
   init();
 
@@ -83,6 +83,7 @@
     onClickAddContact();
     onClickRemoveAllContacts();
     onClickRemoveById();
+    onClickGetContactInfo();
   }
 
   function createContactHTML(contact) {
@@ -248,6 +249,36 @@
       }
     })
   };
+
+  function onClickGetContactInfo() {
+
+    contactsListElement.addEventListener('click', (e) => {
+      if (e.target.classList.contains('info-icon')) {
+        const currentId = +e.target.closest('.contacts-item').getAttribute('data-id');
+        const foundContact = model.contacts.find(contact => contact.id == currentId);
+        fillContactInfo(foundContact.info)
+      }
+    });
+  }
+
+  function fillContactInfo(info) {
+    Object.entries(info).forEach(([key, value]) => {
+      if (key == 'imageUrl') return;
+      const element = document.body.querySelector(`[data-${key}]`);
+      
+      if (element) {
+        element.textContent = value;
+      }
+    });
+
+    showContactInfoModal();
+    onClickCloseModal();
+  }
+
+  function showContactInfoModal() {
+    modalWrapperElement.style.display = 'flex';
+    modalInfoElement.style.display = 'flex';
+  }
 
 })()
 
