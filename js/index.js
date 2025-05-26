@@ -74,16 +74,29 @@
   const addContactButton = document.body.querySelector('.add-contact-button');
   const removeAllContactsButton = document.body.querySelector('.remove-all-button');
   const infoButtons = document.body.querySelectorAll('.info-icon');
+  const searchInputElement = document.body.querySelector('.main-contacts-input-field');
 
   init();
 
   function init() {
-    showContacts(model.contacts, contactsListElement);
+    showContacts();
     showContactsCount();
     onClickAddContact();
     onClickRemoveAllContacts();
     onClickRemoveById();
     onClickGetContactInfo();
+    onInputContactName();
+  }
+
+  function onInputContactName() {
+    console.log('Input');
+    const foundContacts = [];
+    searchInputElement.addEventListener('input', (e) => {
+      const value = e.target.value;
+      foundContacts = model.contacts.filter((contact) => contact.name.includes(value)); 
+      console.log(foundContacts);
+    });
+    updateContacts();
   }
 
   function createContactHTML(contact) {
@@ -102,24 +115,30 @@
         return contactHtml;
   }
 
-  function showContacts(contacts, listHtml) {
-      contacts.map((contact) => {
-        const contactHtml = createContactHTML(contact);
-    
-        listHtml.insertAdjacentHTML('beforeend', contactHtml);
-        });
+  function sortContacts() {
+    model.contacts.sort((a, b) => a.name.localeCompare(b.name));
   }
 
-  function updateContacts(contacts, listHtml) {
-    listHtml.replaceChildren();
-    if (contacts.length == 0) {
+  function showContacts() {
+    sortContacts();
+    model.contacts.map((contact) => {
+      const contactHtml = createContactHTML(contact);
+  
+      contactsListElement.insertAdjacentHTML('beforeend', contactHtml);
+      });
+  }
+
+  function updateContacts() {
+    sortContacts();
+    contactsListElement.replaceChildren();
+    if (model.contacts.length == 0) {
       const li = document.createElement('li');
       li.textContent = 'The list is empty';
-      listHtml.appendChild(li);
+      contactsListElement.appendChild(li);
     } else {
-      contacts.map((contact) => {
+      model.contacts.map((contact) => {
         const contactHtml = createContactHTML(contact);
-        listHtml.insertAdjacentHTML('beforeend', contactHtml);
+        contactsListElement.insertAdjacentHTML('beforeend', contactHtml);
         });
     }
       showContactsCount();
@@ -182,7 +201,7 @@
 
     model.contacts.push(newContact);
     
-    updateContacts(model.contacts, contactsListElement);
+    updateContacts();
     clearInputs(modalInputs);
     hideModal();
   }
@@ -206,6 +225,7 @@
   function hideModal() {
     modalWrapperElement.style.display = 'none';
     modalFormElement.style.display = 'none';
+    modalInfoElement.style.display = 'none';
   }
 
   function clearInputs(inputs) {
@@ -225,7 +245,7 @@
   function onClickRemoveAllContacts() {
     removeAllContactsButton.addEventListener('click', () => {
       model.contacts.length = 0;
-      updateContacts(model.contacts, contactsListElement);
+      updateContacts();
     })
   };
 
@@ -245,7 +265,7 @@
             return {...item , id: item.id - 1};
           });
         
-        updateContacts(model.contacts, contactsListElement);
+        updateContacts();
       }
     })
   };
