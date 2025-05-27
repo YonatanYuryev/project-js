@@ -197,6 +197,14 @@ i {
   padding-inline: 5px;
 }
 
+.modal-input[data-valid="true"] {
+  border: 1px solid black;
+}
+
+.modal-input[data-valid="false"] {
+  border: 1px solid rgba(244, 48, 48, 0.9);
+}
+
 .modal-save-button {
   width: 100%;
   height: 40px;

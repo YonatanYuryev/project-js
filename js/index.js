@@ -1,3 +1,4 @@
+
   const model = {
     contacts: [
       {
@@ -73,6 +74,7 @@
   const addContactButton = document.body.querySelector('.add-contact-button');
   const removeAllContactsButton = document.body.querySelector('.remove-all-button');
   const searchInputElement = document.body.querySelector('.main-contacts-input-field');
+  const inputsElements = document.body.querySelectorAll('.modal-input');
 
   init();
 
@@ -206,6 +208,12 @@
     modalSaveButton.addEventListener('click', handleCreateContact);
   }
 
+  function resetInvlidInputs() {
+    inputsElements.forEach((input) => {
+      input.setAttribute('data-valid', 'true');
+    })
+  }
+
   function handleCreateContact() {
     const modalInputs = document.body.querySelectorAll('.modal-input');
     const newId = model.contacts.length;
@@ -216,14 +224,27 @@
       return;
     }
 
+    const invalidInputs = [];
+
     modalInputs.forEach((input) => {
-      if (input.value == '') {
-        alert("One of the inputs is empty!");
-        return;
+      const type = input.getAttribute('data-type');
+      const value = input.value;
+      const isValid = FormValidateService.isValidInput(type, value);
+
+      console.log(isValid);
+      
+      if (!isValid) {
+        invalidInputs.push(input);
+      } else {
+        const key = input.getAttribute('data-type');
+        inputValues[key] = input.value;
       }
-      const key = input.getAttribute('data-type');
-      inputValues[key] = input.value;
     });
+
+    if (invalidInputs.length > 0) {
+      showInvalidInputs(invalidInputs);
+      return;
+    }
 
     const newContact = {
       id: newId+1,
@@ -242,6 +263,12 @@
     updateContacts();
     clearInputs(modalInputs);
     hideModal();
+  }
+
+  function showInvalidInputs(inputs) {
+    inputs.forEach((input) => {
+      input.setAttribute('data-valid', 'false');
+    })
   }
 
   function onClickCloseModal() {
@@ -274,6 +301,7 @@
 
   function onClickAddContact() {
     addContactButton.addEventListener('click', () => {
+      resetInvlidInputs();
       showCreateContactModal();
       onClickCreateContact();
       onClickCloseModal();
@@ -328,3 +356,60 @@
     modalWrapperElement.style.display = 'flex';
     modalInfoElement.style.display = 'flex';
   }
+
+
+
+  class FormValidateService {
+    static isValidName(str) {
+      if (typeof str == 'string' && str.length > 0) return true;
+      return false;
+    }
+  
+    static isValidPhone(str) {
+      if (typeof str == 'string' && str.length > 0) return true;
+      return false;
+    }
+  
+    static isValidAge(str) {
+      if (typeof str == 'string' && str.length > 0) return true;
+      return false;
+    }
+  
+    static isValidEmail(str) {
+      if (typeof str == 'string' && str.length > 0) return true;
+      return false;
+    }
+  
+    static isValidImage(str) {
+      if (typeof str == 'string' && str.length > 0) return true;
+      return false;
+    }
+  
+    static isValidAddress(str) {
+      if (typeof str == 'string' && str.length > 0) return true;
+      return false;
+    }
+  
+    static isValidInput (type, value) {
+      switch (type) {
+        case 'name':
+          return this.isValidName(value);
+          break;
+        case 'phone':
+          return this.isValidPhone(value);
+          break;
+        case 'address':
+          return this.isValidAddress(value);
+          break;
+        case 'age':
+          return this.isValidAge(value);
+          break;
+        case 'imageUrl':
+          return this.isValidImage(value);
+          break;
+        default:
+          break;
+      }
+    }
+  }
+  
