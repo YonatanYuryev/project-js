@@ -1,4 +1,3 @@
-(function () {
   const model = {
     contacts: [
       {
@@ -73,7 +72,6 @@
   const modalSaveButton = document.body.querySelector('.modal-save-button');
   const addContactButton = document.body.querySelector('.add-contact-button');
   const removeAllContactsButton = document.body.querySelector('.remove-all-button');
-  const infoButtons = document.body.querySelectorAll('.info-icon');
   const searchInputElement = document.body.querySelector('.main-contacts-input-field');
 
   init();
@@ -88,15 +86,37 @@
     onInputContactName();
   }
 
+  function onClickEditContactInfo() {
+
+  }
+
   function onInputContactName() {
-    console.log('Input');
-    const foundContacts = [];
+    let foundContacts = [];
     searchInputElement.addEventListener('input', (e) => {
       const value = e.target.value;
-      foundContacts = model.contacts.filter((contact) => contact.name.includes(value)); 
-      console.log(foundContacts);
+      
+      if (value == '') {
+        updateContacts();
+        return;
+      }
+      foundContacts = model.contacts.filter((contact) => {
+        if (contact.name.includes(value)) {
+          return contact;
+        }
+        return;
+      });
+      
+      showFoundContactsByInput(foundContacts); 
     });
-    updateContacts();
+  }
+
+  function showFoundContactsByInput(contacts) {
+    contactsListElement.replaceChildren();
+
+    contacts.map((contact) => {
+      const contactHtml = createContactHTML(contact);
+      contactsListElement.insertAdjacentHTML('beforeend', contactHtml);
+    });
   }
 
   function createContactHTML(contact) {
@@ -128,8 +148,27 @@
       });
   }
 
-  function updateContacts() {
+  function addContact(contact) {
+    model.contacts.push(contact);
     sortContacts();
+  }
+
+  function removeContactById(id) {
+    model.contacts = model.contacts
+    .filter((item) => item.id !== id)
+    .map((item) => {
+      if (item.id < id) {
+        return item;
+      }
+      return {...item , id: item.id - 1};
+    });
+  }
+
+  function removeAllContacts() {
+    model.contacts.length = 0;
+  }
+
+  function updateContacts() {
     contactsListElement.replaceChildren();
     if (model.contacts.length == 0) {
       const li = document.createElement('li');
@@ -173,7 +212,7 @@
     const inputValues = {};
 
     if(model.contacts[newId]) {
-      alert("This contact already exist!");
+      alert("This contact is already exist!");
       return;
     }
 
@@ -199,8 +238,7 @@
       avatarUrl: inputValues.imageUrl,
     }
 
-    model.contacts.push(newContact);
-    
+    addContact(newContact);
     updateContacts();
     clearInputs(modalInputs);
     hideModal();
@@ -244,7 +282,7 @@
 
   function onClickRemoveAllContacts() {
     removeAllContactsButton.addEventListener('click', () => {
-      model.contacts.length = 0;
+      removeAllContacts();
       updateContacts();
     })
   };
@@ -255,16 +293,7 @@
         const contact = event.target.closest('li');
         if(!contact) return;
         const id = +contact.getAttribute('data-id');
-        
-        model.contacts = model.contacts
-          .filter((item) => item.id !== id)
-          .map((item) => {
-            if (item.id < id) {
-              return item;
-            }
-            return {...item , id: item.id - 1};
-          });
-        
+        removeContactById(id);
         updateContacts();
       }
     })
@@ -299,6 +328,3 @@
     modalWrapperElement.style.display = 'flex';
     modalInfoElement.style.display = 'flex';
   }
-
-})()
-
