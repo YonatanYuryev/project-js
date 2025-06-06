@@ -85,11 +85,71 @@
     onClickRemoveAllContacts();
     onClickRemoveById();
     onClickGetContactInfo();
+    onClickEditContactInfo();
     onInputContactName();
   }
 
   function onClickEditContactInfo() {
+    contactsListElement.addEventListener('click', (e) => {
+      if (e.target.classList.contains('edit-icon')) {
+        const id = +e.target.closest('li').getAttribute('data-id');
+        resetInvalidInputs();
+        showCreateContactModal();
+        onClickSaveEditedInfo(id);
+        onClickCloseModal();
+      }
+    })
+  }
 
+  function onClickSaveEditedInfo(id) {
+    modalSaveButton.removeEventListener('click', () => handleEditContactInfo(id));
+    modalSaveButton.addEventListener('click', () => handleEditContactInfo(id));
+  }
+
+  function handleEditContactInfo(id) {
+    const modalInputs = document.body.querySelectorAll('.modal-input');
+    const inputValues = {};
+
+    const emptyInputs = [];
+    
+    modalInputs.forEach((input) => {
+      const type = input.getAttribute('data-type');
+      const value = input.value;
+      const isValid = FormValidateService.isValidInput(type, value);
+
+      if (!isValid) {
+        emptyInputs.push(input);
+      } else {
+        const key = input.getAttribute('data-type');
+        inputValues[key] = input.value;
+      }
+    });
+
+    if (emptyInputs.length == modalInputs.length) {
+      showInvalidInputs(emptyInputs);
+      return;
+    }
+
+    let contact = model.contacts.find((item) => item.id == id);
+    contact = { 
+      id: contact.id,
+      avatarUrl: inputValues.imageUrl != '' ? inputValues.imageUrl : contact.avatarUrl,
+      name: inputValues.name != '' ? inputValues.name : contact.name,
+      info: {
+        name: inputValues.name != '' ? inputValues.name : contact.name,
+        phone: inputValues.phone != '' ? +inputValues.phone : +contact.phone,
+        address: inputValues.address != '' ? inputValues.address : contact.address,
+        age: inputValues.age != '' ? inputValues.age : contact.age,
+        imageUrl: inputValues.imageUrl != '' ? inputValues.imageUrl : contact.avatarUrl
+      },
+    };
+    console.log(contact);
+    console.log(model.contacts);
+
+    resetInvalidInputs();
+    updateContacts();
+    clearInputs(modalInputs);
+    hideModal();
   }
 
   function onInputContactName() {
@@ -208,7 +268,7 @@
     modalSaveButton.addEventListener('click', handleCreateContact);
   }
 
-  function resetInvlidInputs() {
+  function resetInvalidInputs() {
     inputsElements.forEach((input) => {
       input.setAttribute('data-valid', 'true');
     })
@@ -218,6 +278,8 @@
     const modalInputs = document.body.querySelectorAll('.modal-input');
     const newId = model.contacts.length;
     const inputValues = {};
+
+    resetInvalidInputs();
 
     if(model.contacts[newId]) {
       alert("This contact is already exist!");
@@ -231,8 +293,6 @@
       const value = input.value;
       const isValid = FormValidateService.isValidInput(type, value);
 
-      console.log(isValid);
-      
       if (!isValid) {
         invalidInputs.push(input);
       } else {
@@ -240,7 +300,7 @@
         inputValues[key] = input.value;
       }
     });
-
+    
     if (invalidInputs.length > 0) {
       showInvalidInputs(invalidInputs);
       return;
@@ -259,6 +319,7 @@
       avatarUrl: inputValues.imageUrl,
     }
 
+    resetInvalidInputs();
     addContact(newContact);
     updateContacts();
     clearInputs(modalInputs);
@@ -301,7 +362,7 @@
 
   function onClickAddContact() {
     addContactButton.addEventListener('click', () => {
-      resetInvlidInputs();
+      resetInvalidInputs();
       showCreateContactModal();
       onClickCreateContact();
       onClickCloseModal();
@@ -412,4 +473,3 @@
       }
     }
   }
-  
