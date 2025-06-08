@@ -80,6 +80,7 @@
 
   function init() {
     showContacts();
+    onMouseOverContact();
     showContactsCount();
     onClickAddContact();
     onClickRemoveAllContacts();
@@ -101,16 +102,21 @@
     })
   }
 
+  let currentEditHandler = null;
+
   function onClickSaveEditedInfo(id) {
-    modalSaveButton.removeEventListener('click', () => handleEditContactInfo(id));
-    modalSaveButton.addEventListener('click', () => handleEditContactInfo(id));
+    if (currentEditHandler) {
+      modalSaveButton.removeEventListener('click', currentEditHandler);
+    }
+    currentEditHandler = () => handleEditContactInfo(id);
+    modalSaveButton.addEventListener('click', currentEditHandler);
   }
 
   function handleEditContactInfo(id) {
     const modalInputs = document.body.querySelectorAll('.modal-input');
     const inputValues = {};
 
-    const emptyInputs = [];
+    let invalidInputs = [];
     
     modalInputs.forEach((input) => {
       const type = input.getAttribute('data-type');
@@ -118,15 +124,20 @@
       const isValid = FormValidateService.isValidInput(type, value);
 
       if (!isValid) {
-        emptyInputs.push(input);
+        invalidInputs.push(input);
       } else {
         const key = input.getAttribute('data-type');
         inputValues[key] = input.value;
       }
     });
 
-    if (emptyInputs.length == modalInputs.length) {
-      showInvalidInputs(emptyInputs);
+    if (invalidInputs.length == modalInputs.length) {
+      showInvalidInputs(invalidInputs);
+      const invalidInputsTypes = [];
+      for (let i = 0; i < invalidInputs.length; i++) {
+        invalidInputsTypes[i] = invalidInputs[i].getAttribute('data-type');
+      }
+      ErrorHandler.alertError(invalidInputsTypes.join(', '))
       return;
     }
 
@@ -148,6 +159,19 @@
     updateContacts();
     clearInputs(modalInputs);
     hideModal();
+  }
+
+  function onMouseOverContact() {
+    contactsListElement.addEventListener('mouseover', (e) => {
+      if (e.target.classList.contains('contacts-item')) {
+        e.target.closest('li').classList.add('hovered');
+      }
+    })
+    contactsListElement.addEventListener('mouseout', (e) => {
+      if (e.target.classList.contains('contacts-item')) {
+        e.target.closest('li').classList.remove('hovered');
+      }
+    })
   }
 
   function onInputContactName() {
@@ -229,6 +253,7 @@
   }
 
   function updateContacts() {
+    sortContacts();
     contactsListElement.replaceChildren();
     if (model.contacts.length == 0) {
       const li = document.createElement('li');
@@ -344,6 +369,8 @@
 
     modalWrapperElement.addEventListener('click', onClickOutsideModal);
     onClickCloseButtonModal();
+    const inputs = document.body.querySelectorAll('input')
+    clearInputs(inputs);
   }
 
   function hideModal() {
@@ -387,7 +414,6 @@
   };
 
   function onClickGetContactInfo() {
-
     contactsListElement.addEventListener('click', (e) => {
       if (e.target.classList.contains('info-icon')) {
         const currentId = +e.target.closest('.contacts-item').getAttribute('data-id');
@@ -419,55 +445,50 @@
 
 
   class FormValidateService {
-    static isValidName(str) {
-      if (typeof str == 'string' && str.length > 0) return true;
-      return false;
+    static isValidName(name) {
+      return /^[A-Za-zА-Яа-яЁё\s'-]{2,30}$/.test(name);
     }
   
-    static isValidPhone(str) {
-      if (typeof str == 'string' && str.length > 0) return true;
-      return false;
+    static isValidPhone(phone) {
+      return /^\+?[0-9\s\-()]{7,20}$/.test(phone);
     }
   
-    static isValidAge(str) {
-      if (typeof str == 'string' && str.length > 0) return true;
-      return false;
+    static isValidAge(age) {
+      return /^(?:1[01][0-9]|120|[1-9][0-9]?)$/.test(age)
     }
   
-    static isValidEmail(str) {
-      if (typeof str == 'string' && str.length > 0) return true;
-      return false;
+    static isValidEmail(email) {
+      return /^[\w.-]+@[a-zA-Z\d.-]+\.[a-zA-Z]{2,}$/.test(email);
     }
   
-    static isValidImage(str) {
-      if (typeof str == 'string' && str.length > 0) return true;
-      return false;
+    static isValidImage(img) {
+      return /^https?:\/\/.*\.(jpg|jpeg|png|gif|webp|svg)$/i.test(img)
     }
   
-    static isValidAddress(str) {
-      if (typeof str == 'string' && str.length > 0) return true;
-      return false;
+    static isValidAddress(address) {
+      return /^[\wА-Яа-яЁё\s.,'"/-]{5,100}$/.test(address);
     }
   
     static isValidInput (type, value) {
       switch (type) {
         case 'name':
           return this.isValidName(value);
-          break;
         case 'phone':
           return this.isValidPhone(value);
-          break;
         case 'address':
           return this.isValidAddress(value);
-          break;
         case 'age':
           return this.isValidAge(value);
-          break;
         case 'imageUrl':
           return this.isValidImage(value);
-          break;
         default:
           break;
       }
+    }
+  }
+
+  class ErrorHandler {
+    static alertError(message) {
+      alert(`Value in inputs - ${message} are invalid!`);
     }
   }
