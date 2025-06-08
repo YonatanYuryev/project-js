@@ -131,20 +131,18 @@
     }
 
     let contact = model.contacts.find((item) => item.id == id);
-    contact = { 
-      id: contact.id,
-      avatarUrl: inputValues.imageUrl != '' ? inputValues.imageUrl : contact.avatarUrl,
-      name: inputValues.name != '' ? inputValues.name : contact.name,
-      info: {
-        name: inputValues.name != '' ? inputValues.name : contact.name,
-        phone: inputValues.phone != '' ? +inputValues.phone : +contact.phone,
-        address: inputValues.address != '' ? inputValues.address : contact.address,
-        age: inputValues.age != '' ? inputValues.age : contact.age,
-        imageUrl: inputValues.imageUrl != '' ? inputValues.imageUrl : contact.avatarUrl
-      },
-    };
-    console.log(contact);
-    console.log(model.contacts);
+
+    for (const key in inputValues) {
+      if (key == 'name') {
+        contact[key] = inputValues[key];
+        contact.info[key] = inputValues[key];
+      } else if (key == 'imageUrl') {
+        contact.avatarUrl = inputValues[key];
+        contact.info[key] = inputValues[key];
+      } else {
+        contact[key] = inputValues[key];
+      }
+    }
 
     resetInvalidInputs();
     updateContacts();
