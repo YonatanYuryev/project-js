@@ -412,6 +412,7 @@
         imageUrl: inputValues.imageUrl
       },
       avatarUrl: inputValues.imageUrl,
+      isFavorite: false,
     }
 
     resetInvalidInputs();
