@@ -12,6 +12,7 @@
           imageUrl: '../images/contact2.jpg'
         },
         avatarUrl: '../images/contact2.jpg',
+        isFavorite: false,
       },
       {
         id: 2,
@@ -24,6 +25,7 @@
           imageUrl: '../images/contact1.webp'
         },
         avatarUrl: '../images/contact1.webp',
+        isFavorite: false,
       },
       {
         id: 3,
@@ -36,6 +38,7 @@
           imageUrl: '../images/contact3.webp'
         },
         avatarUrl: '../images/contact3.webp',
+        isFavorite: false,
       },
       {
         id: 4,
@@ -48,6 +51,7 @@
           imageUrl: '../images/contact4.jpg'
         },
         avatarUrl: '../images/contact4.jpg',
+        isFavorite: false,
       },
       {
         id: 5,
@@ -60,8 +64,10 @@
           imageUrl: '../images/contact5.jpg'
         },
         avatarUrl: '../images/contact5.jpg',
+        isFavorite: false,
       },
-    ]
+    ],
+    favorites: [],
   };
   const wrapperElement = document.body.querySelector('.wrapper');
   const contactsListElement = document.body.querySelector('.contacts-list');
@@ -77,6 +83,7 @@
   const searchInputElement = document.body.querySelector('.main-contacts-input-field');
   const inputsElements = document.body.querySelectorAll('.modal-input');
   const themeControlsElement = document.body.querySelector('.theme-icons');
+  const favoritesBtn = document.body.querySelector('.favorites-btn');
 
   init();
 
@@ -91,6 +98,50 @@
     onClickGetContactInfo();
     onClickEditContactInfo();
     onInputContactName();
+    onClickAddFavorite();
+    onClickShowFavorites();
+  }
+
+  function onClickShowFavorites() {
+    favoritesBtn.addEventListener('click', () => {
+      const isActive = favoritesBtn.getAttribute('data-active');
+      sortContacts();
+      contactsListElement.replaceChildren();
+      if (isActive === 'true') {
+        showContacts();
+        favoritesBtn.setAttribute('data-active', 'false');
+        return;
+      }
+      model.contacts.map((contact) => {
+        if (!contact.isFavorite) return;
+        const contactHtml = createContactHTML(contact);
+        contactsListElement.insertAdjacentHTML('beforeend', contactHtml);
+      });
+      favoritesBtn.setAttribute('data-active', 'true');
+    });
+  }
+
+  function onClickAddFavorite() {
+    contactsListElement.addEventListener('click', (e) => {
+      if (e.target.classList.contains('add-favorite')) {
+        const addFavoriteBtn = e.target;
+        const contactEl = e.target.closest('li');
+        const id = +contactEl.getAttribute('data-id');
+        if (addFavoriteBtn.getAttribute('data-added') === 'true') {
+          const favoriteContact = model.contacts.find((contact) => contact.id === id);
+          favoriteContact.isFavorite = false;
+          addFavoriteBtn.setAttribute('data-added', 'false');
+        } else {
+          model.contacts = model.contacts.map((contact) => {
+            if (contact.id !== id) {
+              return contact;
+            }
+            return { ...contact, isFavorite: true };
+          });
+          addFavoriteBtn.setAttribute('data-added', 'true');
+        }
+      }
+    })
   }
 
   function onChangeTheme() {
@@ -231,6 +282,7 @@
             <span class="contacts-item-name">${contact.name}</span>
           </div>
           <div class="contacts-item-controls">
+            <i class="fa-solid fa-star add-favorite" data-added="${contact.isFavorite}"></i>
             <i class="fa-solid fa-circle-info info-icon"></i>
             <i class="fa-regular fa-pen-to-square edit-icon"></i>
             <i class="fa-regular fa-trash-can remove-contact-icon"></i>

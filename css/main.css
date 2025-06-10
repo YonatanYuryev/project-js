@@ -89,6 +89,14 @@ i {
   }
 }
 
+.favorites-btn[data-active="false"] {
+  color: inherit;
+}
+
+.favorites-btn[data-active="true"] {
+  color: yellow;
+}
+
 .contacts-list {
   display: flex;
   flex-direction: column;
@@ -133,6 +141,14 @@ i {
   align-items: center;
   gap: 15px;
   font-size: 20px;
+}
+
+.add-favorite[data-added="false"] {
+  color: #a7a7a7;
+}
+
+.add-favorite[data-added="true"] {
+  color: #705C53;
 }
 
 .modal-bg {
@@ -269,5 +285,9 @@ i {
   .main {
     background-color: rgba(100, 100, 111, 0.821);
     box-shadow: rgba(#FCF8F3) 0px 7px 29px 0px;
+  }
+
+  .add-favorite[data-added="true"] {
+    color: yellow;
   }
 }
