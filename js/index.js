@@ -63,6 +63,7 @@
       },
     ]
   };
+  const wrapperElement = document.body.querySelector('.wrapper');
   const contactsListElement = document.body.querySelector('.contacts-list');
   const foundContactCountElement = document.body.querySelector('.main-found-contact');
   const modalWrapperElement = document.body.querySelector('.modal-bg');
@@ -75,10 +76,12 @@
   const removeAllContactsButton = document.body.querySelector('.remove-all-button');
   const searchInputElement = document.body.querySelector('.main-contacts-input-field');
   const inputsElements = document.body.querySelectorAll('.modal-input');
+  const themeControlsElement = document.body.querySelector('.theme-icons');
 
   init();
 
   function init() {
+    onChangeTheme();
     showContacts();
     onMouseOverContact();
     showContactsCount();
@@ -88,6 +91,23 @@
     onClickGetContactInfo();
     onClickEditContactInfo();
     onInputContactName();
+  }
+
+  function onChangeTheme() {
+    themeControlsElement.addEventListener('click', (e) => {
+      if (e.target.classList.contains('fa-sun')) {
+        wrapperElement.classList.remove('dark');
+        wrapperElement.classList.add('light');
+        document.body.querySelector('.fa-moon').style.display = 'block';
+        document.body.querySelector('.fa-sun').style.display = 'none';
+      }
+      if (e.target.classList.contains('fa-moon')) {
+        wrapperElement.classList.remove('light');
+        wrapperElement.classList.add('dark');
+        document.body.querySelector('.fa-moon').style.display = 'none';
+        document.body.querySelector('.fa-sun').style.display = 'block';
+      }
+    });
   }
 
   function onClickEditContactInfo() {
