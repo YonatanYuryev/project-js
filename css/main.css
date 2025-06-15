@@ -46,7 +46,7 @@ i {
 
 .main-header {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
 }
 
@@ -95,6 +95,43 @@ i {
 
 .favorites-btn[data-active="true"] {
   color: yellow;
+}
+
+.category {
+  font-style: normal;
+  padding: 3px 7px;
+  border-radius: 5px;
+}
+
+.category[data-category="work"] {
+  background-color: #FFDB15;
+}
+.category[data-category="family"] {
+  background-color: #A8E10C;
+}
+
+.work-filter-wrapper, .family-filter-wrapper {
+  border: 1px solid #3c3c3c;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px;
+  cursor: pointer;
+}
+
+.work-filter-wrapper {
+  background-color: #FFDB15;
+}
+.family-filter-wrapper {
+  background-color: #A8E10C;
+}
+
+.category-select {
+  background-color: #705C53;
+  color: #F4F3F3;
+  border-radius: 5px;
+  padding: 3px;
 }
 
 .contacts-list {

@@ -13,6 +13,7 @@
         },
         avatarUrl: '../images/contact2.jpg',
         isFavorite: false,
+        category: "work",
       },
       {
         id: 2,
@@ -26,6 +27,7 @@
         },
         avatarUrl: '../images/contact1.webp',
         isFavorite: false,
+        category: "family",
       },
       {
         id: 3,
@@ -39,6 +41,7 @@
         },
         avatarUrl: '../images/contact3.webp',
         isFavorite: false,
+        category: "work",
       },
       {
         id: 4,
@@ -52,6 +55,7 @@
         },
         avatarUrl: '../images/contact4.jpg',
         isFavorite: false,
+        category: "family",
       },
       {
         id: 5,
@@ -65,6 +69,7 @@
         },
         avatarUrl: '../images/contact5.jpg',
         isFavorite: false,
+        category: "work",
       },
     ],
     favorites: [],
@@ -84,6 +89,7 @@
   const inputsElements = document.body.querySelectorAll('.modal-input');
   const themeControlsElement = document.body.querySelector('.theme-icons');
   const favoritesBtn = document.body.querySelector('.favorites-btn');
+  const selectDropdown = document.body.querySelector('.category-select');
 
   init();
 
@@ -100,6 +106,14 @@
     onInputContactName();
     onClickAddFavorite();
     onClickShowFavorites();
+  }
+
+  function onClickCategory() {
+    selectDropdown.addEventListener('click', (e) => {
+      if (e.target.classList.contains('.category-option')) {
+        const value = e.target.getAttribute('value');
+      }
+    })
   }
 
   function onClickShowFavorites() {
@@ -282,6 +296,7 @@
             <span class="contacts-item-name">${contact.name}</span>
           </div>
           <div class="contacts-item-controls">
+            <i class="category" data-category="${contact.category}">${contact.category}</i>
             <i class="fa-solid fa-star add-favorite" data-added="${contact.isFavorite}"></i>
             <i class="fa-solid fa-circle-info info-icon"></i>
             <i class="fa-regular fa-pen-to-square edit-icon"></i>
@@ -413,6 +428,7 @@
       },
       avatarUrl: inputValues.imageUrl,
       isFavorite: false,
+      category: inputValues.category
     }
 
     resetInvalidInputs();
