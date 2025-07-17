@@ -193,7 +193,7 @@
     if (currentEditHandler) {
       modalSaveButton.removeEventListener('click', currentEditHandler);
     }
-    currentEditHandler = () => handleEditContactInfo(id);
+    currentEditHandler = (e) => handleEditContactInfo(id);
     modalSaveButton.addEventListener('click', currentEditHandler);
   }
 
